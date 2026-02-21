@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Progress | Smart Habit Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="dashboard-body">
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">Smart Habit</div>
+    <div class="nav-links">
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('progress') }}">Progress</a>
+        <a href="{{ url_for('profile') }}">Profile</a>
+    </div>
+</nav>
+
+<div class="dashboard-container">
+
+    <!-- Left Panel -->
+    <div class="left-panel">
+        <div class="card highlight">
+            <h3>📊 Progress Overview</h3>
+            <p class="big-text">Your habit journey visualized</p>
+        </div>
+
+        <div class="card">
+            <h3>✅ Completion Ratio</h3>
+            <canvas id="completionPie"></canvas>
+        </div>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="right-panel">
+
+        <div class="card">
+            <h3>📈 Daily Progress</h3>
+            <canvas id="progressChart"></canvas>
+        </div>
+
+        <div class="card">
+            <h3>📊 Habit Comparison</h3>
+            <canvas id="habitBarChart"></canvas>
+        </div>
+
+    </div>
+</div>
+
+<!-- Charts -->
+<script>
+const progressCtx = document.getElementById("progressChart");
+new Chart(progressCtx, {
+    type: "line",
+    data: {
+        labels: {{ chart_dates | tojson }},
+        datasets: [{
+            label: "Daily Progress",
+            data: {{ chart_progress | tojson }},
+            borderColor: "#4f46e5",
+            backgroundColor: "rgba(79,70,229,0.2)",
+            tension: 0.3,
+            fill: true
+        }]
+    }
+});
+</script>
+
+<script>
+const completed = {{ completed_count }};
+const incomplete = {{ incomplete_count }};
+
+const pieCtx = document.getElementById('completionPie').getContext('2d');
+
+new Chart(pieCtx, {
+    type: 'doughnut',
+    data: {
+        labels: ['Completed', 'Incomplete'],
+        datasets: [{
+            data: [completed, incomplete],
+            backgroundColor: [
+                '#4CAF50',   // green
+                '#EF5350'    // red
+            ],
+            borderWidth: 0,
+            hoverOffset: 12
+        }]
+    },
+    options: {
+        responsive: true,
+        cutout: '65%',   // makes it donut style
+        plugins: {
+            legend: {
+                position: 'bottom',
+                labels: {
+                    usePointStyle: true,
+                    padding: 20,
+                    font: {
+                        size: 14,
+                        weight: 'bold'
+                    }
+                }
+            },
+            tooltip: {
+                callbacks: {
+                    label: function(context) {
+                        const total = completed + incomplete;
+                        const value = context.raw;
+                        const percent = ((value / total) * 100).toFixed(1);
+                        return `${context.label}: ${percent}%`;
+                    }
+                }
+            }
+        },
+        animation: {
+            animateScale: true,
+            animateRotate: true,
+            duration: 1200
+        }
+    }
+});
+</script>
+
+<script>
+const barCtx = document.getElementById("habitBarChart");
+new Chart(barCtx, {
+    type: "bar",
+    data: {
+        labels: {{ habit_labels | tojson }},
+        datasets: [{
+            label: "Average Progress",
+            data: {{ habit_avg_progress | tojson }},
+            backgroundColor: "#3b82f6"
+        }]
+    }
+});
+</script>
+
+</body>
+</html>

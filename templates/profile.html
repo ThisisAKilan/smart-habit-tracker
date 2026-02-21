@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Profile | Smart Habit Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">Smart Habit</div>
+    <div class="nav-links">
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('progress') }}">Progress</a>
+        <a href="{{ url_for('profile') }}">Profile</a>
+    </div>
+</nav>
+
+<div class="dashboard-container">
+
+    <!-- Left Panel -->
+    <div class="left-panel">
+        <div class="card highlight">
+            <h3>👤 Your Profile</h3>
+            <p class="big-text">{{ user.name }}</p>
+            <p>{{ user.email }}</p>
+        </div>
+
+        <div class="card">
+            <h3>📊 Growth Status</h3>
+            <p class="big-text">{{ behavior.growth_state }}</p>
+        </div>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="right-panel">
+        <div class="card">
+            <h3>🔮 Future You</h3>
+            <p>{{ future_description }}</p>
+        </div>
+
+        <div class="card">
+            <h3>🚪 Account</h3>
+            <a href="{{ url_for('logout') }}" class="btn-start">Logout</a>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

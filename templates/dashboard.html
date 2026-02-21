@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard | Smart Habit Tracker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+    <div class="logo">Smart Habit</div>
+    <div class="nav-links">
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('progress') }}">Progress</a>
+        <a href="{{ url_for('profile') }}">Profile</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</nav>
+
+<!-- ================= MAIN LAYOUT ================= -->
+<div class="dashboard-container">
+
+    <!-- ===== LEFT PANEL ===== -->
+    <div class="left-panel">
+
+        <h2>Hello 👋</h2>
+        <p class="tagline">Your habits decide your future</p>
+
+        <!-- Future Prediction -->
+        <div class="card highlight">
+            <h3>Future Prediction</h3>
+            <p class="big-text">{{ behavior.growth_state }}</p>
+        </div>
+
+        <!-- Smart Recommendation -->
+        <div class="card">
+            <h3>Smart Recommendation</h3>
+            <p>{{ recommendation }}</p>
+        </div>
+
+        <!-- Daily Reminder -->
+        <div class="card">
+            <h3>Daily Reminder</h3>
+            <p>{{ reminder }}</p>
+        </div>
+
+        <!-- Future Description -->
+        <div class="card">
+            <h3>Your Future Self</h3>
+            <p>{{ future_description }}</p>
+        </div>
+
+    </div>
+
+    <!-- ===== RIGHT PANEL ===== -->
+    <div class="right-panel">
+
+        <!-- ADD HABIT -->
+        <div class="card">
+            <h3>Add New Habit</h3>
+
+            <form method="POST">
+                <input
+                    type="text"
+                    name="habit"
+                    placeholder="Habit name"
+                    required
+                >
+
+                <input
+                    type="number"
+                    name="goal"
+                    placeholder="Daily goal (minutes)"
+                    min="1"
+                    required
+                >
+
+                <button type="submit">Add Habit</button>
+            </form>
+        </div>
+
+        <!-- HABIT LIST -->
+        <div class="card">
+            <h3>Your Habits</h3>
+
+            {% if habits and habits|length > 0 %}
+                {% for habit in habits %}
+                    <div class="habit-item">
+                        <div>
+                            <strong>{{ habit[1] }}</strong><br>
+                            Goal: {{ habit[2] }} minutes
+                        </div>
+
+                        <span class="status
+                            {% if habit[4] == 'Completed' %}
+                                done
+                            {% else %}
+                                pending
+                            {% endif %}
+                        ">
+                            {{ habit[4] }}
+                        </span>
+                    </div>
+
+                    <!-- UPDATE PROGRESS -->
+                    <form method="POST" action="{{ url_for('update', habit_id=habit[0]) }}">
+                        <input
+                            type="number"
+                            name="progress"
+                            placeholder="Today's progress"
+                            min="0"
+                            required
+                        >
+                        <button type="submit">Update Progress</button>
+                    </form>
+
+                    <hr>
+                {% endfor %}
+            {% else %}
+                <p>No habits added yet.</p>
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

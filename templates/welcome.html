@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Page title -->
+    <title>Welcome | Smart Habit Tracker</title>
+
+    <!-- Responsive design -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="welcome-body">
+
+    <!-- Welcome Container -->
+    <div class="welcome-container">
+
+        <!-- Main Heading -->
+        <h1 class="welcome-title">WELCOME</h1>
+
+        <!-- Subtitle -->
+        <p class="welcome-subtitle">
+            Build habits. Shape your future.
+        </p>
+
+        <!-- Call to Action -->
+        <a href="{{ url_for('login') }}" class="btn-start">
+            Get Started
+        </a>
+
+    </div>
+
+</body>
+</html>

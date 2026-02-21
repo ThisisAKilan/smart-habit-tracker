@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | Smart Habit Tracker</title>
+
+    <!-- Main stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <!-- Responsive support -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body class="auth-body">
+
+    <!-- Login / Register Card -->
+    <div class="auth-card">
+
+        <h2>Welcome 👋</h2>
+        <p class="auth-sub">Login or create your account</p>
+
+        <!-- Error message (wrong password, etc.) -->
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <!-- Login / Register Form -->
+        <form method="POST" autocomplete="off">
+
+            <!-- Name is required only for new users -->
+            <input 
+                type="text" 
+                name="name" 
+                placeholder="Name (for new users)" 
+                aria-label="Name">
+
+            <input 
+                type="email" 
+                name="email" 
+                placeholder="Email address" 
+                required 
+                aria-label="Email">
+
+            <input 
+                type="password" 
+                name="password" 
+                placeholder="Password" 
+                required 
+                aria-label="Password">
+
+            <button type="submit">Continue</button>
+        </form>
+
+    </div>
+
+</body>
+</html>
